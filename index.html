@@ -2,65 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#000000">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080807">
+  <meta name="description" content="Grove — Private Headquarters">
   <title>GROVE</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #000;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Arial, sans-serif;
-    }
-
-    .corner {
-      position: fixed;
-      top: 20px;
-      right: 24px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 11px;
-      letter-spacing: 2px;
-    }
-
-    .environment {
-      color: #777;
-    }
-
-    .admin {
-      color: #fff;
-      text-decoration: none;
-    }
-
-    .admin:hover {
-      color: #999;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 42px;
-      font-weight: 400;
-      letter-spacing: 8px;
-    }
-  </style>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/threshold.css">
+  <script src="/js/threshold.js" defer></script>
 </head>
+<body class="threshold-page">
+  <div class="corner"><span class="environment">MAIN</span></div>
 
-<body>
-  <nav class="corner">
-    <span class="environment">SANDBOX</span>
-    <a class="admin" href="/admin/">ADMIN</a>
-  </nav>
+  <main class="stage">
+    <div class="orbit" aria-hidden="true"></div>
 
-  <h1>GROVE</h1>
+    <svg class="sigil" id="threshold-sigil"
+      viewBox="0 0 100 100" fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="button" tabindex="0"
+      aria-label="Open the Grove invocation">
+      <circle cx="50" cy="50" r="43" stroke="#C69A59" stroke-opacity=".48"/>
+      <circle cx="50" cy="50" r="34" stroke="#C69A59" stroke-opacity=".25"/>
+      <path d="M50 12 L50 88 M12 50 L88 50" stroke="#C69A59" stroke-opacity=".55"/>
+      <path d="M50 23 L75 50 L50 77 L25 50 Z" stroke="#C69A59"/>
+      <circle cx="50" cy="50" r="7" stroke="#D8B77F"/>
+      <path d="M50 35 L57 50 L50 65 L43 50 Z" stroke="#D8B77F"/>
+    </svg>
+
+    <h1 class="wordmark">GROVE</h1>
+    <div class="divider"></div>
+    <p class="subtitle">Private Headquarters</p>
+  </main>
+
+  <div class="footer">A world built with intention</div>
+  <div class="passage-note" aria-live="polite">
+    The threshold has awakened · The inner passage awaits
+  </div>
+
+  <section class="invocation" id="invocation"
+    aria-hidden="true" aria-label="Grove invocation">
+    <div class="invocation-panel" role="dialog"
+      aria-modal="true" aria-labelledby="invocation-title">
+      <h2 class="invocation-title" id="invocation-title">The Ninefold Seal</h2>
+      <p class="invocation-hint">Choose the nine sigils in the remembered order.</p>
+
+      <div class="sigil-grid">
+        <button class="sigil-choice" data-sigil="origin">✧<span>Origin</span></button>
+        <button class="sigil-choice" data-sigil="earth">◇<span>Earth</span></button>
+        <button class="sigil-choice" data-sigil="fire">△<span>Fire</span></button>
+        <button class="sigil-choice" data-sigil="water">▽<span>Water</span></button>
+        <button class="sigil-choice" data-sigil="breath">⌁<span>Breath</span></button>
+        <button class="sigil-choice" data-sigil="dream">☽<span>Dream</span></button>
+        <button class="sigil-choice" data-sigil="sight">⊙<span>Sight</span></button>
+        <button class="sigil-choice" data-sigil="will">⟡<span>Will</span></button>
+        <button class="sigil-choice" data-sigil="grove">✺<span>Grove</span></button>
+      </div>
+
+      <p class="invocation-status" id="invocation-status" aria-live="polite">
+        The seal is dormant
+      </p>
+      <button class="close-invocation" id="close-invocation">Close</button>
+    </div>
+  </section>
 </body>
 </html>
