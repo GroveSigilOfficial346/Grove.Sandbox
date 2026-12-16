@@ -4,427 +4,128 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080807">
-  <meta name="description" content="Grove — Private Headquarters">
-  <title>GROVE</title>
+  <title>Grove</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --gold: #c69a59;
-      --text: #e8dfd0;
-      --muted: #887b68;
+    * {
+      box-sizing: border-box;
     }
-    * { box-sizing: border-box; }
+
     html, body {
       width: 100%;
       min-height: 100%;
       margin: 0;
     }
+
     body {
       min-height: 100vh;
-      overflow: hidden;
       display: grid;
       place-items: center;
-      position: relative;
-      background:
-        radial-gradient(ellipse at 50% 43%,rgba(107,71,35,.19),rgba(43,31,19,.10) 27%,transparent 63%),
-        linear-gradient(145deg,#11100e,#080807 55%,#0d0b09);
-      color: var(--text);
-      font-family: Georgia,"Times New Roman",serif;
+      overflow: hidden;
+      background: #080807;
+      color: #c69a59;
+      font-family: Georgia, "Times New Roman", serif;
     }
-    body::before {
-      content: "";
+
+    .environment {
       position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .16;
-      background-image:
-        linear-gradient(rgba(198,154,89,.045) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(198,154,89,.045) 1px,transparent 1px);
-      background-size: 74px 74px;
-      mask-image: radial-gradient(ellipse at center,black,transparent 78%);
+      top: 22px;
+      right: 25px;
+      color: #887b68;
+      font: 10px/1.2 Arial, sans-serif;
+      letter-spacing: 3px;
     }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg,rgba(0,0,0,.35),transparent 20%,transparent 80%,rgba(0,0,0,.35)),
-        linear-gradient(0deg,rgba(0,0,0,.38),transparent 25%,transparent 75%,rgba(0,0,0,.38));
-    }
-    .corner {
-      position: fixed;
-      top: 28px;
-      right: 32px;
-      z-index: 5;
-      font-family: Arial,sans-serif;
-      font-size: 9px;
-      letter-spacing: 2.5px;
-    }
-    .environment { color: var(--gold); opacity: .8; }
-    .stage {
-      width: min(90vw,650px);
-      min-height: 460px;
-      position: relative;
+
+    .front-page {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      z-index: 1;
+      gap: 25px;
+      width: 100%;
+      padding: 24px;
     }
-    .orbit {
-      position: absolute;
-      width: min(76vw,440px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(198,154,89,.10);
-      border-radius: 50%;
-      animation: rotate 90s linear infinite;
-      pointer-events: none;
-      transition: border-color 1.2s ease,filter 1.2s ease,box-shadow 1.2s ease;
+
+    .emblem {
+      width: min(15vw, 75px);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 0 18px #c69a5920);
     }
-    .orbit::before,.orbit::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(198,154,89,.09);
-      border-radius: 50%;
-      transition: border-color 1.2s ease;
+
+    .outer-orbit {
+      fill: none;
+      stroke: #c69a59;
+      stroke-width: .6;
+      opacity: .22;
+      transform-origin: 50px 50px;
+      animation: rotate 80s linear infinite;
     }
-    .orbit::before { inset: 22px; }
-    .orbit::after {
-      inset: 48px;
-      border-style: dashed;
-      border-color: rgba(198,154,89,.12);
+
+    .inner-orbit {
+      fill: none;
+      stroke: #c69a59;
+      stroke-width: .5;
+      opacity: .16;
+      transform-origin: 50px 50px;
+      animation: rotate 55s linear infinite reverse;
     }
-    .sigil {
-      width: 66px;
-      height: 66px;
-      margin-bottom: 36px;
-      filter: drop-shadow(0 0 18px rgba(198,154,89,.22));
-      cursor: pointer;
-      transition: filter 1s ease;
-    }
-    .sigil:focus-visible {
-      outline: 1px solid var(--gold);
-      outline-offset: 10px;
-      border-radius: 50%;
-    }
+
     .wordmark {
       margin: 0;
-      padding-left: .24em;
-      color: #e9dfcf;
-      font-size: clamp(42px,9vw,68px);
+      padding-left: 12px;
+      color: #c69a59;
+      font-size: clamp(25px, 6vw, 38px);
       font-weight: 400;
-      letter-spacing: .24em;
-      text-shadow: 0 0 32px rgba(198,154,89,.13);
-      transition: text-shadow 1.2s ease;
+      letter-spacing: 12px;
+      text-indent: 12px;
     }
-    .divider {
-      width: 74px;
-      height: 1px;
-      margin: 27px 0 18px;
-      background: linear-gradient(90deg,transparent,var(--gold),transparent);
-      opacity: .75;
-    }
-    .subtitle {
-      margin: 0;
-      padding-left: .28em;
-      color: var(--muted);
-      font-family: Arial,sans-serif;
-      font-size: 9px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-    }
-    .footer {
-      position: fixed;
-      bottom: 25px;
-      left: 0;
-      width: 100%;
-      z-index: 2;
-      color: rgba(169,155,135,.42);
-      font-family: Arial,sans-serif;
-      font-size: 8px;
-      letter-spacing: 2px;
-      text-align: center;
-      text-transform: uppercase;
-    }
-    .invocation {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: rgba(4,4,3,.88);
-      backdrop-filter: blur(8px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 500ms ease,visibility 500ms ease;
-    }
-    .invocation.visible {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-    .invocation-panel {
-      width: min(100%,390px);
-      padding: 28px 22px 24px;
-      border: 1px solid rgba(198,154,89,.28);
-      background: linear-gradient(145deg,rgba(25,21,16,.97),rgba(8,8,7,.98));
-      box-shadow: 0 0 70px rgba(124,79,34,.12),inset 0 0 35px rgba(198,154,89,.025);
-      text-align: center;
-    }
-    .invocation-title {
-      margin: 0 0 9px;
-      color: #d7bd91;
-      font: 10px Arial,sans-serif;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-    .invocation-hint {
-      margin: 0 0 23px;
-      color: #8e806c;
-      font: 10px/1.6 Arial,sans-serif;
-      letter-spacing: 1px;
-    }
-    .sigil-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 10px;
-    }
-    .sigil-choice {
-      min-height: 74px;
-      border: 1px solid rgba(198,154,89,.19);
-      background: rgba(198,154,89,.025);
-      color: #c9b28d;
-      cursor: pointer;
-      font: 25px Georgia,serif;
-      transition: background 180ms ease,border-color 180ms ease,color 180ms ease,box-shadow 180ms ease;
-    }
-    .sigil-choice span {
-      display: block;
-      margin-top: 5px;
-      color: #82745f;
-      font: 8px Arial,sans-serif;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-    }
-    .sigil-choice:hover,.sigil-choice:focus-visible {
-      border-color: rgba(214,174,111,.72);
-      background: rgba(198,154,89,.09);
-      outline: none;
-    }
-    .sigil-choice.selected {
-      color: #f0d4a3;
-      border-color: #c69a59;
-      background: rgba(198,154,89,.15);
-      box-shadow: 0 0 18px rgba(198,154,89,.12);
-    }
-    .invocation-status {
-      min-height: 15px;
-      margin: 18px 0 0;
-      color: #a58b66;
-      font: 9px Arial,sans-serif;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-    .close-invocation {
-      margin-top: 18px;
-      padding: 8px 14px;
-      border: 0;
-      background: transparent;
-      color: #756957;
-      cursor: pointer;
-      font: 9px Arial,sans-serif;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-    .close-invocation:hover { color: #d7bd91; }
-    .passage-note {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 72px;
-      z-index: 3;
-      color: #c4a16c;
-      font: 9px Arial,sans-serif;
-      letter-spacing: 3px;
-      text-align: center;
-      text-transform: uppercase;
-      opacity: 0;
-      transform: translateY(5px);
-      pointer-events: none;
-      transition: opacity 1s ease,transform 1s ease;
-    }
-    body.awakened .orbit {
-      border-color: rgba(218,171,103,.3);
-      box-shadow: 0 0 45px rgba(173,112,49,.09),inset 0 0 35px rgba(173,112,49,.035);
-      filter: drop-shadow(0 0 8px rgba(198,154,89,.12));
-    }
-    body.awakened .orbit::before { border-color: rgba(218,171,103,.2); }
-    body.awakened .orbit::after { border-color: rgba(218,171,103,.25); }
-    body.awakened .sigil { filter: drop-shadow(0 0 28px rgba(218,171,103,.58)); }
-    body.awakened .wordmark { text-shadow: 0 0 42px rgba(218,171,103,.34); }
-    body.awakened .passage-note { opacity: .82; transform: translateY(0); }
+
     @keyframes rotate {
-      from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    @media (max-width:600px) {
-      .corner { top: 22px; right: 20px; font-size: 8px; }
-      .stage { min-height: 380px; }
-      .orbit { width: 82vw; }
-      .sigil { width: 54px; height: 54px; margin-bottom: 30px; }
-      .subtitle { font-size: 8px; letter-spacing: 3px; }
-      .invocation-panel { padding: 24px 16px 20px; }
-      .sigil-choice { min-height: 68px; }
-      .passage-note { bottom: 58px; font-size: 8px; letter-spacing: 2px; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      .orbit { animation: none; }
-      *,*::before,*::after { transition-duration: .01ms !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .outer-orbit, .inner-orbit {
+        animation: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="corner">
-    <span class="environment">SANDBOX</span>
-  </div>
+  <div class="environment">SANDBOX</div>
 
-  <main class="stage">
-    <div class="orbit" aria-hidden="true"></div>
+  <main class="front-page">
+    <svg class="emblem" viewBox="0 0 100 100"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-label="Grove emblem">
+      <circle class="outer-orbit" cx="50" cy="50" r="48"/>
+      <circle class="inner-orbit" cx="50" cy="50" r="44"/>
 
-    <svg class="sigil" id="threshold-sigil"
-      viewBox="0 0 100 100" fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      role="button" tabindex="0"
-      aria-label="Open the Grove invocation">
-      <circle cx="50" cy="50" r="43" stroke="#C69A59" stroke-opacity=".48" stroke-width="1"/>
-      <circle cx="50" cy="50" r="34" stroke="#C69A59" stroke-opacity=".25" stroke-width="1"/>
-      <path d="M50 12 L50 88 M12 50 L88 50" stroke="#C69A59" stroke-opacity=".55" stroke-width="1"/>
-      <path d="M50 23 L75 50 L50 77 L25 50 Z" stroke="#C69A59" stroke-width="1.2"/>
-      <circle cx="50" cy="50" r="7" stroke="#D8B77F" stroke-width="1.2"/>
-      <path d="M50 35 L57 50 L50 65 L43 50 Z" stroke="#D8B77F" stroke-opacity=".8" stroke-width="1"/>
+      <circle cx="50" cy="50" r="43"
+              fill="none" stroke="#C69A59"
+              stroke-opacity=".48"/>
+      <circle cx="50" cy="50" r="34"
+              fill="none" stroke="#C69A59"
+              stroke-opacity=".25"/>
+
+      <path d="M50 12 L50 88 M12 50 L88 50"
+            fill="none" stroke="#C69A59"
+            stroke-opacity=".55"/>
+
+      <path d="M50 23 L75 50 L50 77 L25 50 Z"
+            fill="none" stroke="#C69A59"
+            stroke-width="1.1"/>
+
+      <circle cx="50" cy="50" r="8"
+              fill="none" stroke="#C69A59"
+              stroke-width="1.1"/>
+
+      <path d="M50 43 L57 50 L50 57 L43 50 Z"
+            fill="none" stroke="#C69A59"
+            stroke-width=".8"/>
     </svg>
 
     <h1 class="wordmark">GROVE</h1>
-    <div class="divider"></div>
-    <p class="subtitle">Private Headquarters</p>
   </main>
-
-  <div class="footer">A world built with intention</div>
-
-  <div class="passage-note" aria-live="polite">
-    The threshold has awakened · The inner passage awaits
-  </div>
-
-  <section class="invocation" id="invocation"
-    aria-hidden="true" aria-label="Grove invocation">
-    <div class="invocation-panel" role="dialog"
-      aria-modal="true" aria-labelledby="invocation-title">
-      <h2 class="invocation-title" id="invocation-title">The Ninefold Seal</h2>
-      <p class="invocation-hint">Choose the nine sigils in the remembered order.</p>
-
-      <div class="sigil-grid">
-        <button class="sigil-choice" type="button" data-sigil="origin">✧<span>Origin</span></button>
-        <button class="sigil-choice" type="button" data-sigil="earth">◇<span>Earth</span></button>
-        <button class="sigil-choice" type="button" data-sigil="fire">△<span>Fire</span></button>
-        <button class="sigil-choice" type="button" data-sigil="water">▽<span>Water</span></button>
-        <button class="sigil-choice" type="button" data-sigil="breath">⌁<span>Breath</span></button>
-        <button class="sigil-choice" type="button" data-sigil="dream">☽<span>Dream</span></button>
-        <button class="sigil-choice" type="button" data-sigil="sight">⊙<span>Sight</span></button>
-        <button class="sigil-choice" type="button" data-sigil="will">⟡<span>Will</span></button>
-        <button class="sigil-choice" type="button" data-sigil="grove">✺<span>Grove</span></button>
-      </div>
-
-      <p class="invocation-status" id="invocation-status" aria-live="polite">The seal is dormant</p>
-      <button class="close-invocation" id="close-invocation" type="button">Close</button>
-    </div>
-  </section>
-
-  <script>
-    (() => {
-      const trigger = document.getElementById("threshold-sigil");
-      const overlay = document.getElementById("invocation");
-      const closeButton = document.getElementById("close-invocation");
-      const status = document.getElementById("invocation-status");
-      const choices = [...document.querySelectorAll(".sigil-choice")];
-
-      const sequence = [
-        "breath", "origin", "will",
-        "water", "sight", "earth",
-        "grove", "fire", "dream"
-      ];
-
-      let position = 0;
-      let awakened = false;
-
-      function openInvocation() {
-        if (awakened) return;
-        overlay.classList.add("visible");
-        overlay.setAttribute("aria-hidden", "false");
-        status.textContent = "The seal is dormant";
-      }
-
-      function closeInvocation() {
-        overlay.classList.remove("visible");
-        overlay.setAttribute("aria-hidden", "true");
-      }
-
-      function resetSequence(message) {
-        position = 0;
-        choices.forEach(choice => choice.classList.remove("selected"));
-        status.textContent = message;
-      }
-
-      function awaken() {
-        awakened = true;
-        document.body.classList.add("awakened");
-        status.textContent = "The passage is open";
-        window.setTimeout(closeInvocation, 850);
-      }
-
-      trigger.addEventListener("click", openInvocation);
-
-      trigger.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openInvocation();
-        }
-      });
-
-      closeButton.addEventListener("click", closeInvocation);
-
-      overlay.addEventListener("click", event => {
-        if (event.target === overlay) closeInvocation();
-      });
-
-      document.addEventListener("keydown", event => {
-        if (event.key === "Escape") closeInvocation();
-      });
-
-      choices.forEach(choice => {
-        choice.addEventListener("click", () => {
-          if (awakened) return;
-          const selected = choice.dataset.sigil;
-
-          if (selected !== sequence[position]) {
-            resetSequence("The pattern fades · Begin again");
-            return;
-          }
-
-          choice.classList.add("selected");
-          position += 1;
-
-          status.textContent = position === sequence.length
-            ? "The ninefold seal answers"
-            : `The seal remembers · ${position} of 9`;
-
-          if (position === sequence.length) awaken();
-        });
-      });
-    })();
-  </script>
 </body>
 </html>
