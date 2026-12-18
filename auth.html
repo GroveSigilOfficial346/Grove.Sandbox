@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Grove — Access</title>
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <a class="wordmark" href="index.html">G R O V E</a>
+    <p class="eyebrow">PRIVATE ACCESS</p>
+
+    <form id="login-form" class="auth-form">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email"
+        autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password"
+        autocomplete="current-password" required>
+
+      <button type="submit">Enter</button>
+    </form>
+
+    <form id="recovery-form" class="auth-form hidden">
+      <label for="recovery-email">Account email</label>
+      <input id="recovery-email" name="email" type="email"
+        autocomplete="email" required>
+
+      <button type="submit">Send recovery link</button>
+    </form>
+
+    <form id="update-form" class="auth-form hidden">
+      <label for="new-password">New password</label>
+      <input id="new-password" name="password" type="password"
+        minlength="8" autocomplete="new-password" required>
+
+      <button type="submit">Update password</button>
+    </form>
+
+    <section id="session-panel" class="session-panel hidden">
+      <p id="session-email"></p>
+      <p class="muted">
+        Your session is active. Private headquarters is the next build milestone.
+      </p>
+      <button type="button" id="signout-button" class="secondary">
+        Sign out
+      </button>
+    </section>
+
+    <nav class="auth-links">
+      <button type="button" id="show-recovery" class="text-button">
+        Forgot password?
+      </button>
+
+      <button type="button" id="show-login" class="text-button hidden">
+        Back to login
+      </button>
+    </nav>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
