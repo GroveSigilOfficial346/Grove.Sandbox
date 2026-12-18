@@ -2,8 +2,8 @@ import { createClient } from
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm";
 
 const supabase = createClient(
-  "https://tjbqkmgavwqcdiovxgoj.supabase.co",
-  "sb_publishable_nnlEwNz6LnM-tYB9wNYVmA_2teHGpri",
+  "https://sbeiqnmtwbhesmocqmuk.supabase.co",
+  "sb_publishable_Y3v6vOl71LIJumZ_m7ANFA_fy1SrYJv",
   {
     auth: {
       persistSession: true,
