@@ -42,10 +42,12 @@ function showView(view) {
   });
 
   buttons.signup.classList.toggle("hidden", view !== "login");
+
   buttons.login.classList.toggle(
     "hidden",
     !["signup", "recovery"].includes(view)
   );
+
   buttons.recovery.classList.toggle("hidden", view !== "login");
 
   title.textContent = {
@@ -60,15 +62,16 @@ function showView(view) {
 }
 
 function showSession(user) {
-  showView("session");
-  sessionEmail.textContent = user?.email || "Account active";
+  if (!user) return;
+
+  window.location.replace("social.html");
 }
 
 buttons.signup.addEventListener("click", () => showView("signup"));
 buttons.login.addEventListener("click", () => showView("login"));
 buttons.recovery.addEventListener("click", () => showView("recovery"));
 
-forms.signup.addEventListener("submit", async (event) => {
+forms.signup.addEventListener("submit", async event => {
   event.preventDefault();
 
   const form = new FormData(forms.signup);
@@ -86,17 +89,19 @@ forms.signup.addEventListener("submit", async (event) => {
     if (error) throw error;
 
     if (data.session?.user) {
-      showSession(data.user);
+      showSession(data.session.user);
     } else {
       forms.signup.reset();
-      message("Account created. Check your email to confirm your account.");
+      message(
+        "Account created. Check your email to confirm your account."
+      );
     }
   } catch (error) {
     message(error.message || "Unable to create account.");
   }
 });
 
-forms.login.addEventListener("submit", async (event) => {
+forms.login.addEventListener("submit", async event => {
   event.preventDefault();
 
   const form = new FormData(forms.login);
@@ -116,19 +121,18 @@ forms.login.addEventListener("submit", async (event) => {
   }
 });
 
-forms.recovery.addEventListener("submit", async (event) => {
+forms.recovery.addEventListener("submit", async event => {
   event.preventDefault();
 
   const form = new FormData(forms.recovery);
+  const email = String(form.get("email")).trim();
+
   message("Sending recovery email…");
 
   try {
-    const { error } = await supabase.auth.resetPasswordForEmail(
-      String(form.get("email")).trim(),
-      {
-        redirectTo: `${location.origin}/auth.html?mode=recovery`
-      }
-    );
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${location.origin}/auth.html?mode=recovery`
+    });
 
     if (error) throw error;
 
@@ -138,7 +142,7 @@ forms.recovery.addEventListener("submit", async (event) => {
   }
 });
 
-forms.update.addEventListener("submit", async (event) => {
+forms.update.addEventListener("submit", async event => {
   event.preventDefault();
 
   const form = new FormData(forms.update);
@@ -152,10 +156,9 @@ forms.update.addEventListener("submit", async (event) => {
     if (error) throw error;
 
     history.replaceState({}, document.title, "auth.html");
+    message("Password updated. Redirecting…");
 
-    const { data } = await supabase.auth.getUser();
-
-    if (data.user) showSession(data.user);
+    window.location.replace("social.html");
   } catch (error) {
     message(error.message || "Unable to update password.");
   }
@@ -180,7 +183,9 @@ supabase.auth.onAuthStateChange((event, session) => {
     return;
   }
 
-  if (session?.user) showSession(session.user);
+  if (session?.user && event === "SIGNED_IN") {
+    showSession(session.user);
+  }
 });
 
 const params = new URLSearchParams(location.search);
