@@ -1,108 +1,179 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080807">
-  <title>Grove — Connect. Share. Belong.</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080807" />
+  <meta name="description" content="GROVE — A place to connect, share, and build your community." />
+  <title>GROVE — A Place to Connect</title>
 
   <style>
     :root {
-      --bg: #080807;
+      --black: #080807;
       --surface: #11110f;
-      --surface-hover: #181714;
+      --surface-2: #171613;
       --gold: #c69a59;
-      --gold-light: #dfbd85;
-      --text: #f1eee8;
-      --muted: #89847a;
-      --border: rgba(198,154,89,.17);
+      --gold-light: #e0bd83;
+      --text: #f2eee7;
+      --muted: #89857d;
+      --border: rgba(198, 154, 89, .22);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
+      background: var(--black);
       color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.6;
     }
 
-    a { color: inherit; text-decoration: none; }
-
-    /* BRAND */
-
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      color: var(--gold);
-      font-family: Georgia, serif;
-      font-size: 22px;
-      letter-spacing: 5px;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .logo svg {
-      width: 39px;
-      height: 39px;
-      flex-shrink: 0;
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
     }
 
     /* NAVIGATION */
 
-    header {
-      height: 82px;
-      padding: 0 7%;
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8, 8, 7, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(198, 154, 89, .13);
+    }
+
+    .nav-inner {
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      background: rgba(8,8,7,.94);
-      position: relative;
-      z-index: 10;
+      gap: 24px;
     }
 
-    nav {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .emblem {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      animation: turn 45s linear infinite;
+    }
+
+    .emblem svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1;
+    }
+
+    .brand-name {
+      color: var(--gold-light);
+      font-family: Georgia, serif;
+      font-size: 23px;
+      letter-spacing: 6px;
+    }
+
+    .nav-links {
       display: flex;
       align-items: center;
       gap: 34px;
-      color: var(--muted);
       font-size: 13px;
+      color: var(--muted);
     }
 
-    nav a:hover { color: var(--gold-light); }
-
-    .nav-action {
-      border: 1px solid var(--border);
-      padding: 11px 19px;
-      border-radius: 5px;
+    .nav-links a:hover {
       color: var(--gold-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .login-link {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .login-link:hover {
+      color: var(--gold-light);
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 21px;
+      border: 1px solid var(--gold);
+      border-radius: 7px;
+      background: var(--gold);
+      color: #100e0a;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      background: transparent;
+      color: var(--gold-light);
+    }
+
+    .button-outline:hover {
+      background: rgba(198, 154, 89, .1);
     }
 
     /* HERO */
 
     .hero {
-      min-height: 690px;
+      min-height: 680px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 100px 24px 110px;
       position: relative;
       overflow: hidden;
+      padding: 100px 0;
     }
 
     .hero::before {
       content: "";
       position: absolute;
       width: 650px;
-      height: 450px;
+      height: 650px;
+      border-radius: 50%;
       background: radial-gradient(
-        ellipse, rgba(198,154,89,.075), transparent 70%
+        circle,
+        rgba(198, 154, 89, .09) 0%,
+        rgba(198, 154, 89, .025) 40%,
+        transparent 70%
       );
       pointer-events: none;
     }
@@ -114,73 +185,54 @@
 
     .eyebrow {
       color: var(--gold);
-      font-size: 10px;
-      letter-spacing: 4px;
       text-transform: uppercase;
-      margin-bottom: 27px;
+      letter-spacing: 4px;
+      font-size: 11px;
+      margin-bottom: 25px;
     }
 
     .hero h1 {
       font-family: Georgia, serif;
-      font-size: clamp(48px, 8vw, 82px);
       font-weight: 400;
+      font-size: clamp(48px, 8vw, 82px);
       line-height: 1.08;
-      letter-spacing: -2px;
-      margin: 0;
+      margin-bottom: 25px;
     }
 
     .hero h1 span {
-      color: var(--gold);
+      color: var(--gold-light);
     }
 
-    .hero p {
-      max-width: 490px;
-      margin: 25px auto 35px;
+    .hero-description {
+      max-width: 540px;
+      margin: 0 auto 36px;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.9;
     }
 
-    .primary-button {
-      display: inline-block;
-      padding: 15px 28px;
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* DIVIDER */
+
+    .section-divider {
+      width: 70px;
+      height: 1px;
+      margin: 0 auto;
       background: var(--gold);
-      color: #100d08;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      border-radius: 4px;
-      transition: .2s;
-    }
-
-    .primary-button:hover {
-      background: var(--gold-light);
-      transform: translateY(-2px);
-    }
-
-    .hero-mark {
-      display: block;
-      width: 95px;
-      height: 95px;
-      margin: 0 auto 37px;
-      filter: drop-shadow(0 0 20px #c69a5925);
-    }
-
-    .orbit {
-      transform-origin: 50px 50px;
-      animation: rotate 80s linear infinite;
-    }
-
-    @keyframes rotate {
-      to { transform: rotate(360deg); }
+      opacity: .65;
     }
 
     /* FEATURES */
 
     .features {
-      padding: 90px 7%;
-      border-top: 1px solid var(--border);
-      background: #0c0c0a;
+      padding: 110px 0;
+      border-top: 1px solid rgba(198, 154, 89, .1);
     }
 
     .section-heading {
@@ -190,9 +242,9 @@
 
     .section-heading h2 {
       font-family: Georgia, serif;
-      font-size: 36px;
+      font-size: clamp(32px, 5vw, 46px);
       font-weight: 400;
-      margin: 0 0 13px;
+      margin-bottom: 13px;
     }
 
     .section-heading p {
@@ -201,118 +253,194 @@
     }
 
     .feature-grid {
-      max-width: 1100px;
-      margin: auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 22px;
     }
 
-    .feature {
-      padding: 32px 27px;
-      min-height: 190px;
+    .feature-card {
+      min-height: 235px;
+      padding: 32px;
+      background: linear-gradient(145deg, #14130f, #0d0d0b);
       border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 7px;
-      transition: .25s;
+      border-radius: 12px;
+      transition: .25s ease;
     }
 
-    .feature:hover {
-      background: var(--surface-hover);
-      border-color: #c69a5960;
-      transform: translateY(-4px);
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(198, 154, 89, .55);
     }
 
-    .feature-icon {
+    .feature-number {
       color: var(--gold);
-      font-size: 23px;
-      margin-bottom: 24px;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      margin-bottom: 25px;
     }
 
-    .feature h3 {
-      font-size: 16px;
-      font-weight: 500;
-      margin: 0 0 10px;
-    }
-
-    .feature p {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    /* CLOSING */
-
-    .closing {
-      text-align: center;
-      padding: 100px 24px;
-      border-top: 1px solid var(--border);
-    }
-
-    .closing h2 {
+    .feature-card h3 {
       font-family: Georgia, serif;
       font-weight: 400;
-      font-size: 38px;
-      margin: 0 0 18px;
+      font-size: 24px;
+      margin-bottom: 13px;
     }
 
-    .closing p {
+    .feature-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* ABOUT */
+
+    .about {
+      padding: 100px 0;
+      text-align: center;
+      background: #0d0d0b;
+      border-top: 1px solid rgba(198, 154, 89, .12);
+      border-bottom: 1px solid rgba(198, 154, 89, .12);
+    }
+
+    .about-content {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .about h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(34px, 5vw, 48px);
+      margin-bottom: 22px;
+    }
+
+    .about p {
       color: var(--muted);
       font-size: 14px;
+      line-height: 2;
       margin-bottom: 30px;
+    }
+
+    /* CTA */
+
+    .cta {
+      padding: 110px 0;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(36px, 6vw, 54px);
+      font-weight: 400;
+      margin-bottom: 17px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      margin-bottom: 30px;
+      font-size: 14px;
     }
 
     /* FOOTER */
 
     footer {
-      padding: 28px 7%;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(198, 154, 89, .15);
+      padding: 30px 0;
+    }
+
+    .footer-inner {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 20px;
+      flex-wrap: wrap;
     }
 
-    footer .logo { font-size: 17px; }
-
-    footer .logo svg {
-      width: 30px;
-      height: 30px;
+    .footer-brand {
+      color: var(--gold-light);
+      font-family: Georgia, serif;
+      letter-spacing: 5px;
+      font-size: 17px;
     }
 
-    footer p {
-      color: #625d54;
+    .footer-copy {
+      color: var(--muted);
       font-size: 11px;
     }
 
-    @media (max-width: 700px) {
-      header {
-        padding: 0 20px;
-        height: 72px;
-      }
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 11px;
+    }
 
-      nav { gap: 14px; }
-      nav a:not(.nav-action) { display: none; }
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
 
-      .hero { min-height: 620px; }
+    /* RESPONSIVE */
 
-      .feature-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .features { padding: 70px 22px; }
-
-      footer {
-        flex-direction: column;
-        text-align: center;
-      }
+    @keyframes turn {
+      to { transform: rotate(360deg); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-inner {
+        padding: 15px 0;
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 24px;
+        padding: 8px 0;
+      }
+
+      .nav-actions {
+        gap: 12px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 570px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      .brand-name {
+        font-size: 19px;
+      }
+
+      .nav-links {
+        gap: 17px;
+        font-size: 12px;
+      }
+
+      .nav-actions .button {
+        padding: 10px 13px;
+        font-size: 10px;
+      }
+
+      .login-link {
+        font-size: 12px;
       }
     }
   </style>
@@ -320,154 +448,169 @@
 
 <body>
 
-  <!-- REUSABLE GROVE BRAND -->
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="container nav-inner">
 
-  <header>
-    <a href="#" class="logo" aria-label="Grove home">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="48"
-          fill="none" stroke="#C69A59" stroke-opacity=".35"/>
-        <circle cx="50" cy="50" r="40"
-          fill="none" stroke="#C69A59" stroke-opacity=".25"/>
-        <path d="M50 12V88M12 50H88"
-          fill="none" stroke="#C69A59" stroke-opacity=".6"/>
-        <path d="M50 23L77 50L50 77L23 50Z"
-          fill="none" stroke="#C69A59" stroke-width="1.1"/>
-        <circle cx="50" cy="50" r="9"
-          fill="none" stroke="#C69A59"/>
-        <path d="M50 43L57 50L50 57L43 50Z"
-          fill="none" stroke="#C69A59"/>
-      </svg>
-      GROVE
-    </a>
+      <a href="index.html" class="brand" aria-label="GROVE home">
+        <div class="emblem" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="43"/>
+            <circle cx="50" cy="50" r="32"/>
+            <circle cx="50" cy="50" r="7"/>
+            <path d="M50 7V93 M7 50H93"/>
+            <path d="M50 18L82 50L50 82L18 50Z"/>
+            <path d="M50 31L69 50L50 69L31 50Z"/>
+          </svg>
+        </div>
+        <span class="brand-name">GROVE</span>
+      </a>
 
-    <nav>
-      <a href="#features">Features</a>
-      <a href="#about">About</a>
-      <a href="#join" class="nav-action">Get started</a>
-    </nav>
-  </header>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="auth.html?mode=login" class="login-link">Log In</a>
+        <a href="auth.html" class="button">GET STARTED</a>
+      </div>
+
+    </div>
+  </nav>
 
   <!-- HERO -->
-
   <main>
     <section class="hero">
-      <div class="hero-content">
+      <div class="container hero-content">
 
-        <svg class="hero-mark" viewBox="0 0 100 100"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-label="Grove emblem">
-
-          <circle class="orbit" cx="50" cy="50" r="48"
-            fill="none" stroke="#C69A59" stroke-opacity=".3"/>
-
-          <circle cx="50" cy="50" r="43"
-            fill="none" stroke="#C69A59" stroke-opacity=".6"/>
-
-          <circle cx="50" cy="50" r="34"
-            fill="none" stroke="#C69A59" stroke-opacity=".3"/>
-
-          <path d="M50 12V88M12 50H88"
-            fill="none" stroke="#C69A59" stroke-opacity=".55"/>
-
-          <path d="M50 23L75 50L50 77L25 50Z"
-            fill="none" stroke="#C69A59" stroke-width="1.1"/>
-
-          <circle cx="50" cy="50" r="8"
-            fill="none" stroke="#C69A59"/>
-
-          <path d="M50 43L57 50L50 57L43 50Z"
-            fill="none" stroke="#C69A59"/>
-        </svg>
-
-        <div class="eyebrow">A new kind of social space</div>
+        <div class="eyebrow">Welcome to GROVE</div>
 
         <h1>
-          Your world.<br>
+          Your world.<br />
           <span>Your connections.</span>
         </h1>
 
-        <p>
-          Discover people, share ideas, and build meaningful
-          connections in a space designed around you.
+        <p class="hero-description">
+          A place to connect with people, share what matters,
+          discover new communities, and stay connected.
         </p>
 
-        <a href="#join" class="primary-button">
-          ENTER GROVE
+        <div class="hero-actions">
+          <a href="auth.html" class="button">CREATE YOUR ACCOUNT</a>
+          <a href="#features" class="button button-outline">EXPLORE GROVE</a>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">What GROVE offers</div>
+          <h2>Everything in one place.</h2>
+          <p>Built around the way people connect and communicate.</p>
+        </div>
+
+        <div class="feature-grid">
+
+          <article class="feature-card">
+            <div class="feature-number">01 / COMMUNITY</div>
+            <h3>Your community</h3>
+            <p>
+              Find people who share your interests and build
+              meaningful connections with communities around you.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-number">02 / SHARING</div>
+            <h3>Share your world</h3>
+            <p>
+              Post updates, share photos, express yourself,
+              and let others see what is happening in your world.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-number">03 / CONNECTION</div>
+            <h3>Stay connected</h3>
+            <p>
+              Keep up with friends, discover new people,
+              and make communication part of your everyday life.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="container about-content">
+
+        <div class="eyebrow">About GROVE</div>
+
+        <h2>A better way to connect.</h2>
+
+        <p>
+          GROVE brings people and communities together through
+          sharing, conversation, and discovery. Create your account,
+          find your people, and make GROVE your space.
+        </p>
+
+        <a href="auth.html" class="button button-outline">
+          JOIN GROVE
         </a>
 
       </div>
     </section>
 
-    <!-- FEATURES -->
+    <!-- CALL TO ACTION -->
+    <section class="cta">
+      <div class="container">
 
-    <section class="features" id="features">
+        <h2>Find your place in GROVE.</h2>
 
-      <div class="section-heading">
-        <h2>Everything in one place.</h2>
-        <p>A connected experience, designed with intention.</p>
-      </div>
+        <p>
+          Create your account and start connecting.
+        </p>
 
-      <div class="feature-grid">
-
-        <article class="feature">
-          <div class="feature-icon">◈</div>
-          <h3>Your community</h3>
-          <p>
-            Find people, discover communities, and connect
-            through shared interests.
-          </p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon">✳</div>
-          <h3>Share your world</h3>
-          <p>
-            Share thoughts, photographs, updates,
-            and the things that matter to you.
-          </p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon">⌘</div>
-          <h3>Stay connected</h3>
-          <p>
-            Keep conversations going and stay in touch
-            with your growing network.
-          </p>
-        </article>
+        <a href="auth.html" class="button">
+          GET STARTED
+        </a>
 
       </div>
-    </section>
-
-    <!-- ABOUT -->
-
-    <section class="closing" id="about">
-      <h2>Connection starts here.</h2>
-      <p>
-        A fresh space for people, ideas, and communities.
-      </p>
-      <a href="#join" class="primary-button">DISCOVER GROVE</a>
     </section>
   </main>
 
   <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
 
-  <footer id="join">
-    <a href="#" class="logo">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="47"
-          fill="none" stroke="#C69A59" stroke-opacity=".5"/>
-        <path d="M50 12V88M12 50H88M50 23L77 50L50 77L23 50Z"
-          fill="none" stroke="#C69A59"/>
-        <circle cx="50" cy="50" r="9"
-          fill="none" stroke="#C69A59"/>
-      </svg>
-      GROVE
-    </a>
+      <a href="index.html" class="footer-brand">GROVE</a>
 
-    <p>© 2026 GROVE. All rights reserved.</p>
+      <div class="footer-copy">
+        © <span id="year"></span> GROVE. All rights reserved.
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="auth.html">Join</a>
+        <a href="auth.html?mode=login">Log In</a>
+      </div>
+
+    </div>
   </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
 </html>
