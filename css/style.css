@@ -40,3 +40,22 @@ body {
   font-weight: 400;
   letter-spacing: 0.24em;
 }
+
+.entrance-actions {
+  display: flex;
+  gap: 28px;
+  margin-top: 42px;
+}
+
+.entrance-actions a {
+  color: #888;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.entrance-actions a:hover,
+.entrance-actions a:focus-visible {
+  color: #fff;
+}
