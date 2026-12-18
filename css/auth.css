@@ -1,0 +1,137 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #000;
+}
+
+body {
+  min-height: 100vh;
+  color: #f5f5f5;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.auth-shell {
+  width: min(100% - 40px, 360px);
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.wordmark {
+  align-self: center;
+  margin-bottom: 14px;
+  color: #fff;
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+}
+
+.eyebrow {
+  margin-bottom: 42px;
+  color: #777;
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-align: center;
+}
+
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-form label {
+  margin-top: 8px;
+  color: #aaa;
+  font-size: 0.78rem;
+}
+
+.auth-form input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid #292929;
+  border-radius: 2px;
+  outline: none;
+  background: #080808;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.auth-form input:focus {
+  border-color: #777;
+}
+
+.auth-form button,
+.session-panel button {
+  min-height: 46px;
+  margin-top: 14px;
+  border: 1px solid #eee;
+  border-radius: 2px;
+  background: #eee;
+  color: #000;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.auth-links {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: #888;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: #fff;
+}
+
+.status {
+  min-height: 22px;
+  margin-top: 22px;
+  color: #aaa;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.session-panel {
+  display: grid;
+  gap: 14px;
+  text-align: center;
+}
+
+.session-panel p {
+  color: #ddd;
+  font-size: 0.85rem;
+}
+
+.session-panel .muted {
+  color: #777;
+  line-height: 1.6;
+}
+
+.session-panel .secondary {
+  border-color: #333;
+  background: transparent;
+  color: #ddd;
+}
+
+.hidden {
+  display: none !important;
+}
