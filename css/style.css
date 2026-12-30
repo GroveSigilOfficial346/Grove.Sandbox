@@ -6,50 +6,135 @@ html,
 body {
   margin: 0;
   min-height: 100%;
-}
-
-body {
   background: #000;
   color: #fff;
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.landing {
+body {
   min-height: 100vh;
+}
+
+.landing,
+.auth-container,
+.dashboard-container {
+  min-height: 100vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 24px;
+  padding: 30px 20px;
 }
 
-.landing h1 {
+h1 {
   font-size: clamp(2.5rem, 9vw, 5.5rem);
+  font-weight: 400;
   letter-spacing: 0.22em;
   white-space: nowrap;
   margin: 0;
   padding-left: 0.22em;
+}
+
+h2 {
+  font-size: 1.3rem;
   font-weight: 400;
+  letter-spacing: 0.2em;
+}
+
+p {
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+}
+
+a {
+  color: #fff;
+  text-decoration: none;
 }
 
 .landing p {
-  font-size: 0.8rem;
-  letter-spacing: 0.3em;
   margin: 22px 0 40px;
-  white-space: nowrap;
 }
 
-.landing a {
+.landing a,
+button {
+  display: inline-block;
+  background: transparent;
   color: #fff;
-  text-decoration: none;
   border: 1px solid #555;
   padding: 13px 30px;
   letter-spacing: 0.2em;
   font-size: 0.75rem;
-  transition: 0.2s ease;
+  cursor: pointer;
 }
 
-.landing a:hover {
+a:hover,
+button:hover {
   border-color: #fff;
+}
+
+.auth-container h1 {
+  font-size: clamp(2.5rem, 9vw, 4rem);
+  margin-bottom: 12px;
+}
+
+.auth-container > p {
+  margin-bottom: 35px;
+}
+
+.auth-container form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  background: #0a0a0a;
+  border: 1px solid #333;
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+input:focus {
+  border-color: #888;
+}
+
+.auth-container button {
+  width: 100%;
+}
+
+.auth-container .tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.auth-container .tabs button {
+  width: auto;
+}
+
+.auth-container .return-link {
+  margin-top: 35px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+.dashboard-container h1 {
+  font-size: clamp(2.5rem, 9vw, 4rem);
+}
+
+@media (max-width: 400px) {
+  h1 {
+    letter-spacing: 0.12em;
+  }
+
+  .auth-container > p {
+    letter-spacing: 0.15em;
+  }
 }
