@@ -1,3 +1,7 @@
+/* =================================
+   GROVE — GLOBAL STYLES
+================================= */
+
 * {
   box-sizing: border-box;
 }
@@ -5,7 +9,9 @@
 html,
 body {
   margin: 0;
+  padding: 0;
   min-height: 100%;
+  width: 100%;
   background: #000;
   color: #fff;
   font-family: Arial, Helvetica, sans-serif;
@@ -15,9 +21,21 @@ body {
   min-height: 100vh;
 }
 
-.landing,
-.auth-container,
-.dashboard-container {
+a {
+  color: #fff;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* =================================
+   LANDING PAGE
+================================= */
+
+.landing {
   min-height: 100vh;
   width: 100%;
   display: flex;
@@ -28,70 +46,74 @@ body {
   padding: 30px 20px;
 }
 
-h1 {
+.landing h1 {
+  margin: 0;
+  padding-left: 0.22em;
   font-size: clamp(2.5rem, 9vw, 5.5rem);
   font-weight: 400;
   letter-spacing: 0.22em;
   white-space: nowrap;
-  margin: 0;
-  padding-left: 0.22em;
-}
-
-h2 {
-  font-size: 1.3rem;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-}
-
-p {
-  font-size: 0.8rem;
-  letter-spacing: 0.25em;
-}
-
-a {
-  color: #fff;
-  text-decoration: none;
 }
 
 .landing p {
   margin: 22px 0 40px;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  white-space: nowrap;
 }
 
-.landing a,
-button {
-  display: inline-block;
-  background: transparent;
-  color: #fff;
-  border: 1px solid #555;
+.landing a {
   padding: 13px 30px;
-  letter-spacing: 0.2em;
+  border: 1px solid #555;
   font-size: 0.75rem;
-  cursor: pointer;
+  letter-spacing: 0.2em;
 }
 
-a:hover,
-button:hover {
-  border-color: #fff;
+/* =================================
+   AUTHENTICATION PAGE
+================================= */
+
+.auth-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
 }
 
 .auth-container h1 {
+  margin: 0 0 12px;
   font-size: clamp(2.5rem, 9vw, 4rem);
-  margin-bottom: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
 }
 
 .auth-container > p {
-  margin-bottom: 35px;
+  margin: 10px 0 35px;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+}
+
+.auth-container .tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 22px;
 }
 
 .auth-container form {
-  width: 100%;
-  max-width: 360px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 100%;
+  max-width: 360px;
 }
 
-input {
+.auth-container input {
   width: 100%;
   padding: 15px;
   background: #0a0a0a;
@@ -101,22 +123,18 @@ input {
   outline: none;
 }
 
-input:focus {
+.auth-container input:focus {
   border-color: #888;
 }
 
-.auth-container button {
-  width: 100%;
-}
-
-.auth-container .tabs {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 22px;
-}
-
-.auth-container .tabs button {
-  width: auto;
+.auth-container button,
+.dashboard-container button {
+  padding: 14px 30px;
+  background: transparent;
+  border: 1px solid #555;
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
 }
 
 .auth-container .return-link {
@@ -125,12 +143,65 @@ input:focus {
   letter-spacing: 0.2em;
 }
 
-.dashboard-container h1 {
-  font-size: clamp(2.5rem, 9vw, 4rem);
+/* =================================
+   DASHBOARD PAGE
+================================= */
+
+.dashboard-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  margin: 0 auto;
 }
 
+.dashboard-container h1 {
+  margin: 0 0 35px;
+  font-size: clamp(2.5rem, 9vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+}
+
+.dashboard-container h2 {
+  margin: 0 0 15px;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+}
+
+.dashboard-container p {
+  margin: 15px 0 35px;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-container button {
+  min-width: 150px;
+}
+
+/* =================================
+   INTERACTION
+================================= */
+
+button:hover,
+a:hover {
+  border-color: #fff;
+}
+
+/* =================================
+   MOBILE
+================================= */
+
 @media (max-width: 400px) {
-  h1 {
+  .landing h1,
+  .auth-container h1,
+  .dashboard-container h1 {
     letter-spacing: 0.12em;
   }
 
