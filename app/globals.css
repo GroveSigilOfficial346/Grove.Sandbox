@@ -34,6 +34,8 @@ button {
   color: #080807;
 }
 
+/* Landing page */
+
 .landing {
   min-height: 100vh;
   display: flex;
@@ -74,4 +76,130 @@ button {
 
 .landing-content nav a:hover {
   background: #211a11;
+}
+
+/* Authentication pages */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-panel {
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 28px;
+  border: 1px solid #302719;
+  background: #0e0d0b;
+}
+
+.auth-panel h1 {
+  margin: 0 0 12px;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #c69a59;
+}
+
+.auth-panel > p {
+  color: #887b68;
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+
+.auth-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.auth-panel label {
+  color: #c69a59;
+  font-size: 0.85rem;
+}
+
+.auth-panel input {
+  width: 100%;
+  padding: 13px;
+  color: #e8dfd0;
+  background: #080807;
+  border: 1px solid #55452f;
+  outline: none;
+}
+
+.auth-panel input:focus {
+  border-color: #c69a59;
+}
+
+.auth-panel button {
+  margin-top: 12px;
+  padding: 14px;
+  color: #080807;
+  background: #c69a59;
+  border: none;
+  font-weight: 600;
+}
+
+.auth-panel button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.auth-panel a {
+  color: #c69a59;
+}
+
+/* Dashboard */
+
+.dashboard-page {
+  min-height: 100vh;
+  padding: 28px;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #302719;
+  padding-bottom: 20px;
+}
+
+.dashboard-header h1 {
+  font-weight: 400;
+  letter-spacing: 0.2em;
+}
+
+.dashboard-header button {
+  padding: 10px 16px;
+  color: #c69a59;
+  background: transparent;
+  border: 1px solid #55452f;
+}
+
+.dashboard-content {
+  max-width: 800px;
+  margin: 100px auto;
+}
+
+.dashboard-label {
+  color: #887b68;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+}
+
+.dashboard-content h2 {
+  font-weight: 400;
+  font-size: 2rem;
+}
+
+.development-notice {
+  margin-top: 36px;
+  padding: 18px;
+  border: 1px solid #55452f;
+  color: #c69a59;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
 }
