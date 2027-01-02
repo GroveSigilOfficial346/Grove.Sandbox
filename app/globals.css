@@ -33,3 +33,45 @@ button {
   background: #c69a59;
   color: #080807;
 }
+
+.landing {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.landing-content h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 9vw, 5rem);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+}
+
+.landing-content p {
+  margin: 18px 0 38px;
+  color: #887b68;
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+}
+
+.landing-content nav {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.landing-content nav a {
+  padding: 12px 18px;
+  border: 1px solid #55452f;
+  color: #c69a59;
+  font-size: 0.85rem;
+  transition: background 0.2s ease;
+}
+
+.landing-content nav a:hover {
+  background: #211a11;
+}
